@@ -6,7 +6,7 @@ const authMiddleware = async (req, res, next) => {
 
     try {
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({ massage: "Invalid token", success: false })
+            return res.status(401).json({ message: "Invalid token", success: false })
         }
 
         const token = authHeader.split(" ")[1]

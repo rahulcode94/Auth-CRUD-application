@@ -3,14 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
-import UserStore from './context/UserContext.jsx'
+import TaskStore from './context/TaskContext.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
-  <UserStore>
-    
-    <App />
-  </UserStore>
-  </BrowserRouter>
+  
+    <TaskStore>
+
+      <App />
+    </TaskStore>
+  
  
 )

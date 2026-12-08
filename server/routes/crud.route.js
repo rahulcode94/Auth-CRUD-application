@@ -4,10 +4,10 @@ const authMiddleware = require("../middleware/authMiddleware")
 
 const router = express()
 
-router.post("/addtask",authMiddleware,handleAddTask)
-router.get("/alltask",handleGetTask)
-router.delete("/delete/:id",handleDeleteTask)
-router.patch("/update/:id",handleUpdateTask)
+router.post("/addtask",authMiddleware, handleAddTask)
+router.get("/alltask",authMiddleware, handleGetTask)
+router.delete("/delete/:id",authMiddleware,handleDeleteTask)
+router.patch("/update/:id",authMiddleware,handleUpdateTask)
 
 
 module.exports = router
