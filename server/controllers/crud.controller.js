@@ -11,7 +11,7 @@ const handleAddTask = async (req, res) => {
             return res.status(400).json({ message: "All fields are required", success: false })
         }
 
-        await Crud.create({ taskname, description, status, priority })
+        await Crud.create({ taskname, description, status, priority, user: req.user._id })
 
         res.status(201).json({ message: "task created", success: true })
 
@@ -23,7 +23,7 @@ const handleAddTask = async (req, res) => {
 const handleGetTask = async (req, res) => {
 
     try {
-        const alltask = await Crud.find({})
+        const alltask = await Crud.find({ user: req.user._id })
 
         if (alltask) {
             return res.status(200).json({ alltask })
@@ -38,7 +38,7 @@ const handleGetTask = async (req, res) => {
 const handleDeleteTask = async (req, res) => {
 
     try {
-        const deleteTask = await Crud.findByIdAndDelete(req.params.id)
+        const deleteTask = await Crud.findByIdAndDelete({ _id: req.params.id, user: req.user._id })
 
         if (!deleteTask) {
             return res.status(404).json({ message: "Task not found" });
@@ -62,7 +62,7 @@ const handleUpdateTask = async (req, res) => {
         }
 
         const updateTask = await Crud.findByIdAndUpdate(
-            req.params.id,
+            { _id: req.params.id, user: req.user._id} ,
             { taskname, description, status, priority },
            { returnDocument: 'after' }
         )

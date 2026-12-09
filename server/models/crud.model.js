@@ -1,6 +1,11 @@
 const mongoose = require("mongoose")
 
 const crudSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     taskname: {
         type: String,
         required: true

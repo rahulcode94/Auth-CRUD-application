@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast, Toaster } from "react-hot-toast";
 import { userBaseUrl } from "../../axiosInstance";
@@ -10,16 +10,17 @@ const Login = () => {
   });
 
   const navigate = useNavigate()
+  const [showPassword, setShowPassword] = useState(false);
 
-  // const userAuth = localStorage.getItem("userAuth");
-  // const authUser = JSON.parse(userAuth);
+  const userAuth = localStorage.getItem("userAuth");
+  const authUser = JSON.parse(userAuth);
 
-  // //we will not give access to login page if user is alrady loged in
-  // useEffect(() => {
-  //   if (authUser?.isLogin) {
-  //     navigate('/home')
-  //   }
-  // }, [])
+  //we will not give access to login page if user is alrady loged in
+  useEffect(() => {
+    if (authUser?.isLogin) {
+      navigate('/all-task')
+    }
+  }, [])
 
 
 
@@ -48,7 +49,7 @@ const Login = () => {
 
       if (data?.success) {
         localStorage.setItem('userAuth', JSON.stringify(authData))
-        toast.success(data?.message,{ duration: 2000 })
+        toast.success(data?.message, { duration: 2000 })
         navigate('/all-task')
       }
       console.log("login-response", data);
@@ -65,52 +66,66 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10 text-white">
       <Toaster />
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
+      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8">
+        <h1 className="mb-2 text-center text-3xl font-bold">Welcome back</h1>
+        <p className="mb-6 text-center text-slate-400">Login to TaskFlow</p>
 
         <form className="space-y-4" onSubmit={handleLogin}>
           <div>
-            <label className="block text-sm font-medium">Email</label>
+            <label className="block text-sm font-medium text-slate-200">Email</label>
             <input
               type="email"
               placeholder="Enter your email"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-2 focus:outline-cyan-300"
               name="email"
+              required
               value={loignForm.email}
               onChange={handleChange}
             />
           </div>
+  
 
           <div>
-            <label className="block text-sm font-medium">Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
-              name="password"
-              value={loignForm.password}
-              onChange={handleChange}
-            />
+            <label className="block text-sm font-medium text-slate-200">Password</label>
+            <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 focus-within:outline-2 focus-within:outline-cyan-300">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                className="min-w-0 flex-1 bg-transparent py-2 text-white outline-none placeholder:text-slate-500"
+                name="password"
+                required
+                minLength={8}
+                value={loignForm.password}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="shrink-0 text-sm font-medium text-cyan-300 hover:text-cyan-200"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+            className="w-full rounded-lg bg-cyan-400 py-2 font-semibold text-slate-950 transition hover:bg-cyan-300"
           >
             Login
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4">
+        <p className="mt-4 text-center text-sm text-slate-400">
           Don’t have an account?{" "}
-          <NavLink to="/signup" className="text-blue-600 hover:underline">
+          <NavLink to="/signup" className="font-medium text-cyan-300 hover:underline">
             Sign Up
           </NavLink>
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 export default Login;

@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useState } from "react";
 import { userBaseUrl } from "../../axiosInstance";
 import { Toaster, toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 
 const Signup = () => {
@@ -13,6 +14,8 @@ const Signup = () => {
     password: "",
   });
   const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
 
 
 
@@ -53,79 +56,94 @@ const Signup = () => {
 
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10 text-white">
       <Toaster />
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Sign Up</h2>
+      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8">
+        <h1 className="mb-2 text-center text-3xl font-bold">Create your account</h1>
+        <p className="mb-6 text-center text-slate-400">Join TaskFlow to manage your tasks</p>
 
         <form className="space-y-4"
           onSubmit={handleSubmit}
         >
           <div>
-            <label className="block text-sm font-medium">First Name</label>
+            <label className="block text-sm font-medium text-slate-200">First Name</label>
             <input
               type="text"
               placeholder="Enter your first name"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-2 focus:outline-cyan-300"
               name="firstName"
+              required
               value={signupForm.firstName}
               onChange={handleChange}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Last Name</label>
+            <label className="block text-sm font-medium text-slate-200">Last Name</label>
             <input
               type="text"
               placeholder="Enter last name"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-2 focus:outline-cyan-300"
               name="lastName"
               value={signupForm.lastName}
               onChange={handleChange}
             />
+            
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Email</label>
+            <label className="block text-sm font-medium text-slate-200">Email</label>
             <input
               type="email"
               placeholder="Enter your email"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-2 focus:outline-cyan-300"
               name="email"
+              required
               value={signupForm.email}
               onChange={handleChange}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Password</label>
-            <input
-              type="password"
-              placeholder="Enter Your Password"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
-              name="password"
-              value={signupForm.password}
-              onChange={handleChange}
-            />
+            <label className="block text-sm font-medium text-slate-200">Password</label>
+            <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 focus-within:outline-2 focus-within:outline-cyan-300">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                className="min-w-0 flex-1 bg-transparent py-2 text-white outline-none placeholder:text-slate-500"
+                name="password"
+                required
+                minLength={8}
+                value={signupForm.password}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="shrink-0 text-sm font-medium text-cyan-300 hover:text-cyan-200"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition"
+            className="w-full rounded-lg bg-cyan-400 py-2 font-semibold text-slate-950 transition hover:bg-cyan-300"
 
           >
             Sign Up
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4">
+        <p className="mt-4 text-center text-sm text-slate-400">
           Already have an account?{" "}
-          <a href="/login" className="text-green-600 hover:underline">
+          <NavLink to="/login" className="font-medium text-cyan-300 hover:underline">
             Login
-          </a>
+          </NavLink>
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 export default Signup;
